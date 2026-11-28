@@ -233,6 +233,10 @@ fetches per bounce instead of sixty-four.
   open far end.
 - All ten factory presets survive all three host behaviours, including the one
   Resolume actually has.
+- Resolume's own preset menu matches the Preset control:
+  `tools/arena_presets_table.py --check` holds `presets/arena.json` to
+  `source/Presets.h`, and the preset kit's `build . --check` holds the
+  compiled-in XML to `presets/arena.json`.
 - All 30 parameters change the picture.
 - The bundle exports `plugMain`, carries `5W01` and nobody else's id, names its
   own binary in its plist, and ad-hoc signs.
@@ -240,11 +244,15 @@ fetches per bounce instead of sixty-four.
 
 **Assumed, and not yet checked:**
 
-- **It has never been loaded into Resolume.** It has never been loaded into any
-  FFGL host. Everything above comes from a harness that drives the plugin class
-  directly, which means the parameter declarations, the group layout, the About
-  block and the event handling are all unproven in a real host — the exact class
-  of thing `SetTextParameter` is a trap about.
+- **In Resolume, only the preset menu has been checked.** In Arena 7.29 on
+  macOS every preset is listed, and adding the effect with each one gives
+  exactly the values `presets/arena.json` asks for (`arena_presets.py check`,
+  from stoatworks-backend/resolume-presets). So the bundle registers and
+  instantiates there and the parameter names are the ones the presets use. That
+  check sets values and reads them back; it never looks at the picture. It has
+  never been loaded into any other FFGL host. Everything else above comes from
+  a harness that drives the plugin class directly, which means the group
+  layout, the About block and the picture itself are unproven in a real host.
 - **The Windows build comes from CI and has never been loaded into Resolume on
   Windows.** It ships with every release; there is no Linux build. The macOS
   build IS universal and checked with `lipo`; that one is verified.

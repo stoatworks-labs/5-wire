@@ -3,8 +3,9 @@
 > **AI-assisted project.** This codebase was created with [Claude](https://claude.com/claude-code)
 > (Anthropic), directed and reviewed by a human author. The cable model is
 > verified numerically by an offline harness that drives the real plugin class
-> in a headless GL context (see [Status](#status)). It has **never been loaded
-> into Resolume**, or into any FFGL host, and **no real cable run has been
+> in a headless GL context (see [Status](#status)). In Resolume it has only had
+> its preset menu checked (Arena 7.29 on macOS), which sets values and reads them
+> back rather than looking at the picture, and **no real cable run has been
 > photographed and compared against it**. The physics is right, but whether the
 > amounts match a particular lead on a particular floor is untested. Check it in
 > your own rig before you trust it in front of an audience.
@@ -121,6 +122,22 @@ Try them side by side: **Long Haul**, **Equalised** and **Pre-Emphasised** are
 the same hundred metres of cable with nothing done about it, fixed at the
 display, and fixed at the amplifier.
 
+**Resolume's own preset menu** (the dropdown at the top of the effect's panel)
+has fourteen from v0.1.5: the ten above, which also set the Preset control so
+the two agree, plus four the control doesn't have. **Ribbon Loom** is 30 m of
+ribbon cable, heavy crosstalk and next to no screening;
+**Ground Loop** is 24 m of VGA lead with a heavy hum bar; **Over-Equalised** is
+37 m of VGA lead with the equaliser set for 120 m, so every edge rings;
+**Sync on Green** puts a weak sync on the green conductor, so green shots
+wobble. There's nothing to install: the first time Arena or Avenue loads
+5-wire, it writes them into `Documents/Resolume Arena/Presets/Video Effects/SW
+5-wire/` (Avenue's own folder in Avenue) before Resolume reads that folder.
+Loaded anywhere but Resolume, it writes nothing. They leave Pixel Clock, Mains
+and Arena's Opacity alone. 5-wire only replaces a preset it wrote and you
+haven't changed: edit one and yours stays, delete one and it stays gone. Delete
+the folder to get them all back, or set `STOATWORKS_ARENA_PRESETS=off` to stop
+it writing anything.
+
 <!-- downloads:start -->
 
 ## Download
@@ -183,15 +200,22 @@ for a quicker development build.
 - **All ten presets survive all three host behaviours**, including the one
   Resolume actually has (it ignores parameter value events, which is enough to
   break a preset system that looks perfectly correct).
+- **Resolume's preset menu matches the Preset control.**
+  `tools/arena_presets_table.py --check`, and the preset kit's `build . --check`
+  on the compiled-in XML.
 - **All 30 controls change the picture.**
 - The bundle exports `plugMain`, carries its own ID, names its own binary, and
   ad-hoc signs. The macOS build is universal by `lipo`.
 
-Not established: it's never been loaded into Resolume or any other FFGL host.
-The Windows build comes from CI and ships with every release, but has never been
-loaded into Resolume on Windows. There's no Linux build and no OpenFX build. The
-cable *numbers* (loss, velocity, skew) are the manufacturers', but the crosstalk,
-pickup and sync constants are calibrated by eye rather than measured.
+Checked in a host: in Resolume Arena 7.29 on macOS every preset is in
+Resolume's own menu, and applying each one gives exactly the values it asks for
+(`arena_presets.py check`). That's all. The check sets values and reads them
+back, so how the picture looks in Resolume is still unchecked, and it's never
+been in any other FFGL host. The Windows build comes from CI and ships with
+every release, but has never been loaded into Resolume on Windows. There's no
+Linux build and no OpenFX build. The cable *numbers* (loss, velocity, skew) are
+the manufacturers', but the crosstalk, pickup and sync constants are calibrated
+by eye rather than measured.
 
 ## Documentation
 

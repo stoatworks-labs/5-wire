@@ -26,10 +26,12 @@ the fine stripes are back, and so is the noise.*
 > within two pixels of twice the cable's transit time. All 30 controls demonstrably change the
 > picture.
 >
-> Still open: **it has never been loaded into Resolume**, or any other FFGL host. Everything above
-> comes from the harness, so the parameter layout and the About block are unproven in a real
-> inspector. The Windows build comes from CI and has never been loaded into Resolume on Windows.
-> No real cable run has been photographed and compared against this: the loss and skew figures are
+> Still open: **in Resolume, only its preset menu has been checked.** In Arena 7.29 on macOS every
+> preset is listed, and applying each one gives exactly the values it should. That check sets
+> values and reads them back. Everything above comes from the harness, so the picture in Resolume,
+> the parameter layout and the About block are unproven in a real inspector, and it has never been
+> in any other FFGL host. The Windows build comes from CI and has never been loaded into Resolume
+> on Windows. No real cable run has been photographed and compared against this: the loss and skew figures are
 > the manufacturers' own, but the crosstalk, pickup and sync constants are calibrated by eye. Try
 > it on a spare layer first.
 >
@@ -198,6 +200,25 @@ per-channel drive, the way a distribution amplifier gives you three trims. **Out
 Picking a preset overrides the controls it covers; moving one of them hands control back and the
 dropdown falls to **Custom**. Pixel Clock and Mains are never covered, on purpose: the first is
 the raster you're running and the second is a fact about the country you're in.
+
+### Presets in Resolume's own menu
+
+From v0.1.5 Resolume's own preset menu, the dropdown at the top of the effect's panel, has
+fourteen: the ten above, which also set the Preset control so the two agree, plus four the control
+doesn't have.
+
+- **Ribbon Loom**: 30 m of ribbon cable, heavy crosstalk and next to no screening.
+- **Ground Loop**: 24 m of VGA lead with a heavy hum bar.
+- **Over-Equalised**: 37 m of VGA lead with the equaliser set for 120 m, so every edge rings.
+- **Sync on Green**: a weak sync on the green conductor, so the green shots wobble.
+
+There's nothing to install. The first time Arena or Avenue loads 5-wire, it writes them into
+`Documents/Resolume Arena/Presets/Video Effects/SW 5-wire/` (Avenue's own folder in Avenue) before
+Resolume reads that folder, so they're there on the first launch. Loaded anywhere but Resolume, it
+writes nothing. They leave **Pixel Clock**, **Mains** and Arena's own Opacity alone, for the same
+reasons as the Preset control. 5-wire only replaces a preset it wrote and you haven't changed: edit
+one and yours stays, delete one and it stays gone. Delete the whole folder to get them all back.
+Set `STOATWORKS_ARENA_PRESETS=off` to stop it writing anything.
 
 ---
 
