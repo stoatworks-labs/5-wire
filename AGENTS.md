@@ -253,8 +253,11 @@ fetches per bounce instead of sixty-four.
   never been loaded into any other FFGL host. Everything else above comes from
   a harness that drives the plugin class directly, which means the group
   layout, the About block and the picture itself are unproven in a real host.
-- **The Windows build comes from CI and has never been loaded into Resolume on
-  Windows.** It ships with every release; there is no Linux build. The macOS
+- **The Windows build comes from CI and has never run on a real Windows
+  graphics driver.** v0.1.5's CI build was gated on winlab (Arena 7.29 in a
+  Windows VM, Mesa llvmpipe, through REST): listed, 36 controls match, draws,
+  31 of 31 measurable controls move the picture, Arena survives, all 14 presets
+  recall exactly. It ships with every release; there is no Linux build. The macOS
   build IS universal and checked with `lipo`; that one is verified.
 - **There is no OpenFX build.** The model is deliberately in `Cable.cpp` and
   `Controls.cpp` with no GL in either, so an OFX target can link them straight

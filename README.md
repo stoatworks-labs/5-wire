@@ -212,8 +212,11 @@ Resolume's own menu, and applying each one gives exactly the values it asks for
 (`arena_presets.py check`). That's all. The check sets values and reads them
 back, so how the picture looks in Resolume is still unchecked, and it's never
 been in any other FFGL host. The Windows build comes from CI and ships with
-every release, but has never been loaded into Resolume on Windows. There's no
-Linux build and no OpenFX build. The cable *numbers* (loss, velocity, skew) are
+every release. v0.1.5's was loaded into Arena 7.29 in a Windows virtual machine
+with no graphics card (Mesa's software renderer): it registers, its 36 controls
+match, it draws, every control the check can reach changes the picture, and all
+14 presets recall exactly. It has never run on a real Windows graphics driver.
+There's no Linux build and no OpenFX build. The cable *numbers* (loss, velocity, skew) are
 the manufacturers', but the crosstalk, pickup and sync constants are calibrated
 by eye rather than measured.
 
