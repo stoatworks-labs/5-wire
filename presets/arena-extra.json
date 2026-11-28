@@ -1,0 +1,42 @@
+{
+  "both": [
+    {
+      "name": "Ribbon Loom",
+      "params": {
+        "Cable Type": "Ribbon Loom",
+        "Length": 0.45,
+        "Crosstalk": 0.85,
+        "Screening": 0.1,
+        "Noise": 0.25
+      }
+    },
+    {
+      "name": "Ground Loop",
+      "params": {
+        "Cable Type": "VGA Lead",
+        "Length": 0.4,
+        "Hum": 0.85,
+        "Noise": 0.15
+      }
+    },
+    {
+      "name": "Over-Equalised",
+      "params": {
+        "Cable Type": "VGA Lead",
+        "Length": 0.5,
+        "Cable EQ": 0.9,
+        "EQ Length": 0.9
+      }
+    },
+    {
+      "name": "Sync on Green",
+      "params": {
+        "Cable Type": "VGA Lead",
+        "Length": 0.6,
+        "Sync On Green": true,
+        "Sync Level": 0.5,
+        "Jitter": 0.55
+      }
+    }
+  ]
+}

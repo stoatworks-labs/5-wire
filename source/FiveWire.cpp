@@ -1,4 +1,5 @@
 #include "FiveWire.h"
+#include "ArenaPresets.h"
 
 //The SDK's umbrella FFGLSDK.h pulls in every other scoped binding but leaves
 //this one out (SDK b1afaf9), so it has to be reached for by hand.
@@ -209,6 +210,11 @@ FiveWire::FiveWire() :
 	FFGLLog::LogToHost( "Created 5-wire effect" );
 
 	diag::init();
+
+	// Resolume's own preset menu. The constructor and not InitGL: the SDK
+	// builds a prototype instance when the plugin loads, before Arena lists
+	// its presets, so they are there on the very first launch.
+	stoatworks::arena_presets::installBundled( &fivewire::diag::info );
 }
 
 //---------------------------------------------------------------------------
