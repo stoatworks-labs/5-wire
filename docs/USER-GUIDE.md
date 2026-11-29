@@ -31,7 +31,7 @@ the fine stripes are back, and so is the noise.*
 > values and reads them back. Everything above comes from the harness, so the picture in Resolume,
 > the parameter layout and the About block are unproven in a real inspector, and it has never been
 > in any other FFGL host. The Windows build comes from CI. This release's was loaded into Arena
-> 7.29 in a Windows virtual machine with no graphics card, where it draws, every control changes the
+> 7.27.1 in a Windows virtual machine with no graphics card, where it draws, every control changes the
 > picture and all 14 presets recall exactly, but it has never run on a real Windows graphics
 > driver. No real cable run has been photographed and compared against this: the loss and skew figures are
 > the manufacturers' own, but the crosstalk, pickup and sync constants are calibrated by eye. Try

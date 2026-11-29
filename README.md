@@ -212,7 +212,7 @@ Resolume's own menu, and applying each one gives exactly the values it asks for
 (`arena_presets.py check`). That's all. The check sets values and reads them
 back, so how the picture looks in Resolume is still unchecked, and it's never
 been in any other FFGL host. The Windows build comes from CI and ships with
-every release. v0.1.5's was loaded into Arena 7.29 in a Windows virtual machine
+every release. v0.1.5's was loaded into Arena 7.27.1 in a Windows virtual machine
 with no graphics card (Mesa's software renderer): it registers, its 36 controls
 match, it draws, every control the check can reach changes the picture, and all
 14 presets recall exactly. It has never run on a real Windows graphics driver.
